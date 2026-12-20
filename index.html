@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chai's Cake | Sweet Moments</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<header class="navbar">
+    <a href="#home" class="brand">
+        <img src="images/logo.png" alt="Chai's Cake Logo">
+    </a>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#cakes">Our Cakes</a>
+        <a href="#custom">Custom Cake</a>
+        <!-- a href="#gluten-free">Gluten-Free</a-->
+        <a href="#gluten">Gluten-Free</a>
+        <a href="#contact">Contact</a>
+
+    </nav>
+
+    <a href="#cart" class="cart">
+    🛒 Cart (<span id="cart-count">0</span>) </a>
+</header>
+
+<section class="hero" id="home">
+
+    <div class="hero-text">
+        <span class="welcome">WELCOME TO CHAI'S CAKE ♡</span>
+
+        <h1>
+            A Little Cake,<br>
+            A Lot of Love!
+        </h1>
+
+        <p>
+            Delicious homemade cakes,
+            crafted with love and care.
+        </p>
+
+        <a href="#cakes" class="order-btn">
+            🍰 ORDER NOW →
+        </a>
+    </div>
+
+    <div class="hero-image">
+        <img src="images/home-cake.jpg" alt="Delicious homemade cake">
+    </div>
+
+</section>
+
+<section class="features">
+    <div>♡ Baked with Love</div>
+    <div>✿ Premium Quality</div>
+    <div>🚚 Free Delivery in Setif</div>
+    <div>🎂 Perfect for Every Occasion</div>
+</section>
+
+
+
+<!-- ABOUT -->
+<section id="about" class="section">
+    <p class="small-title">OUR STORY</p>
+    <h2>About Us</h2>
+    <p class="intro">
+        Chai's Cake was born from a simple passion:
+        the love of cakes and the joy of making people happy
+        through delicious homemade creations.
+    </p>
+    <p class="intro">
+        What started as a passion gradually became a small
+        business dedicated to creating beautiful and delicious
+        cakes for every special occasion.
+    </p>
+
+    <div class="info-grid">
+        <div class="info-card">
+            <h3>Our Goals</h3>
+            <p>To offer quality products, satisfy our customers,
+            create new flavors and make every occasion special.</p>
+        </div>
+
+        <div class="info-card">
+            <h3>Our Services</h3>
+            <p>Layer Cakes, Cloud Cakes, Crunchy Cakes,
+            Cake Boxes, Mini Cakes and personalized cakes.</p>
+        </div>
+
+        <div class="info-card">
+            <h3>Why Choose Us?</h3>
+            <p>We work with love and attention to detail,
+            offer affordable prices and care about every order.</p>
+        </div>
+    </div>
+
+    <div class="contact-note">
+        <h3>Have a special cake in mind?</h3>
+        <p>Contact us to discuss your preferences and let us
+        create the perfect cake for your special occasion.</p>
+        <a href="#contact" class="btn">CONTACT US</a>
+    </div>
+</section>
+
+<!-- OUR CAKES -->
+<section id="cakes" class="section cakes-section">
+    <p class="small-title">MADE WITH LOVE</p>
+    <h2>Our Cakes</h2>
+    <p class="intro">Discover our delicious homemade creations.</p>
+
+    <div class="filters">
+        <input type="text" id="search" placeholder="Search for a cake...">
+
+        <select id="category">
+            <option value="all">All Categories</option>
+            <option value="layer">Layer Cakes</option>
+            <option value="cloud">Cloud Cakes</option>
+            <option value="crunchy">Crunchy Cakes</option>
+            <option value="box">Mini Cake </option>
+        </select>
+
+        <select id="price-filter">
+            <option value="all">All Prices</option>
+            <option value="low">Under 500 DA</option>
+            <option value="medium">500 - 4000 DA</option>
+            <option value="high">Over 4000 DA</option>
+        </select>
+    </div>
+
+    <div class="products" id="products">
+
+        <div class="product-card" data-category="layer" >
+            <img src="images/layer-cake.jpg" alt="Layer Cake">
+            <h3>Layer Cake</h3>
+            <p>Beautiful layered cake with delicious filling.</p>
+        
+           <button class="btn" onclick="openLayerModal()">
+    View Details ♡
+</button>
+        </div>
+
+        <div class="product-card" data-category="cloud" data-price="500">
+            <img src="images/cloud-cake.jpg" alt="Cloud Cake">
+            <h3>Cloud Cake</h3>
+            <p>Soft, creamy and delicious.</p>
+            <strong>500 DA</strong>
+            <button class="btn add-cart" data-name="Cloud Cake" data-price="500">Add to Cart</button>
+        </div>
+
+        <div class="product-card" data-category="crunchy" >
+            <img src="images/crunchy-cake.jpg" alt="Crunchy Cake">
+            <h3>Crunchy Cake</h3>
+            <p>A delicious combination of chocolate and crunch.</p>
+            
+            <button class="btn" onclick="openCrunchyModal()">
+    View Details ♡
+</button>
+        </div>
+
+       <div class="product-card" data-category="mini" >
+
+    <img src="images/mini-cake.jpg" alt="Mini Cake">
+
+    <h3>Mini Cake</h3>
+
+    <p>A delicious mini cake with one layer of filling.</p>
+
+   
+    <button class="btn" onclick="openMiniModal()">
+        View Details ♡
+    </button>
+
+</div>
+
+    </div>
+    <p id="no-results" hidden>No products found.</p>
+
+
+<!-- MINI CAKE MODAL -->
+<div class="layer-modal" id="miniModal">
+    <div class="layer-modal-content">
+
+        <button class="close-modal" onclick="closeMiniModal()">&times;</button>
+
+        <p class="small-title">MADE WITH LOVE ♡</p>
+        <h2>Our Mini Cake</h2>
+        <p class="layer-description">
+            A delicious mini cake with one filling layer!
+        </p>
+
+        <div class="layer-photos crunchy-photos">
+            <img src="images/mini1.jpg" alt="Mini Cake">
+            <img src="images/mini2.jpg" alt="Mini Cake">
+        </div>
+
+        <h3 class="popup-heading">Our Price List</h3>
+
+        <div class="price-tables">
+            <div class="price-box">
+                <h4>Mini Cake – One Filling Layer</h4>
+
+                <table>
+                    <tr>
+                        <th>Size</th>
+                        <th>Price</th>
+                    </tr>
+                    <tr><td>10 cm</td><td>600 DA</td></tr>
+                    <tr><td>12 cm</td><td>1000 DA</td></tr>
+                    <tr><td>15 cm</td><td>1700 DA</td></tr>
+                    <tr><td>18 cm</td><td>2500 DA</td></tr>
+                    <tr><td>20 cm</td><td>3000 DA</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <h3 class="popup-heading">Standard Filling ♡</h3>
+
+        <p class="layer-description">
+            Ganache montée, Caramel, Chocolat et Noix.
+        </p>
+
+        <div class="layer-options">
+            <label for="miniSize">Choose Your Size:</label>
+
+            <select id="miniSize">
+                <option value="10">10 cm</option>
+                <option value="12">12 cm</option>
+                <option value="15">15 cm</option>
+                <option value="18">18 cm</option>
+                <option value="20">20 cm</option>
+            </select>
+        </div>
+
+        <div class="layer-total">
+            Estimated Price:
+            <span id="miniPrice">600 DA</span>
+        </div>
+
+        <button class="layer-btn" onclick="addMiniToCart()">
+            ♡ Add to Cart
+        </button>
+
+        <p id="miniMessage"></p>
+
+    </div>
+</div>
+<!-- LAYER CAKE POPUP -->
+
+<div class="layer-modal" id="layerModal">
+
+    <div class="layer-modal-content">
+
+        <!-- CLOSE BUTTON -->
+        <button class="close-modal" onclick="closeLayerModal()">
+            &times;
+        </button>
+
+        <p class="small-title">MADE WITH LOVE ♡</p>
+
+        <h2>Our Layer Cake</h2>
+
+        <p class="layer-description">
+            Beautiful layered cake with delicious filling.
+        </p>
+
+        <!-- CAKE PHOTOS -->
+        <div class="layer-photos">
+
+            <img src="images/layer1.jpg" alt="Layer Cake">
+
+            <img src="images/layer2.jpg" alt="Layer Cake Filling">
+
+            <img src="images/layer3.jpg" alt="Layer Cake Design">
+
+        </div>
+
+        <!-- FILLING -->
+        <div class="filling-info">
+
+            <strong>Standard Filling:</strong>
+
+            Ganache montée, Caramel, Chocolat et Noix.
+
+        </div>
+
+        <!-- PRICE TABLES -->
+        <h3 class="popup-heading">Price List</h3>
+
+        <div class="price-tables">
+
+            <div class="price-box">
+
+                <h4>2 Layers of Filling</h4>
+
+                <table>
+                    <tr>
+                        <th>Size</th>
+                        <th>Price</th>
+                    </tr>
+
+                    <tr><td>10 cm</td><td>1200 DA</td></tr>
+                    <tr><td>12 cm</td><td>1700 DA</td></tr>
+                    <tr><td>15 cm</td><td>2300 DA</td></tr>
+                    <tr><td>18 cm</td><td>3000 DA</td></tr>
+                    <tr><td>20 cm</td><td>3500 DA</td></tr>
+
+                </table>
+
+            </div>
+
+            <div class="price-box">
+
+                <h4>3 Layers of Filling</h4>
+
+                <table>
+                    <tr>
+                        <th>Size</th>
+                        <th>Price</th>
+                    </tr>
+
+                    <tr><td>10 cm</td><td>2000 DA</td></tr>
+                    <tr><td>12 cm</td><td>2500 DA</td></tr>
+                    <tr><td>15 cm</td><td>3000 DA</td></tr>
+                    <tr><td>18 cm</td><td>3500 DA</td></tr>
+                    <tr><td>20 cm</td><td>4000 DA</td></tr>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <p class="price-note">
+            Prices are for standard filling.
+            Premium decorations or different fillings may change the price.
+        </p>
+
+        <!-- CUSTOMER CHOICE -->
+        <h3 class="popup-heading">Customize Your Cake ♡</h3>
+
+        <div class="layer-options">
+
+            <label for="layerSize">Choose Size:</label>
+
+            <select id="layerSize">
+                <option value="10">10 cm</option>
+                <option value="12">12 cm</option>
+                <option value="15">15 cm</option>
+                <option value="18">18 cm</option>
+                <option value="20">20 cm</option>
+            </select>
+
+            <label for="layerCount">
+                Number of Filling Layers:
+            </label>
+
+            <select id="layerCount">
+                <option value="2">2 Layers</option>
+                <option value="3">3 Layers</option>
+            </select>
+
+        </div>
+
+        <!-- PRICE -->
+        <div class="layer-total">
+
+            Estimated Price:
+
+            <span id="layerPrice">1200 DA</span>
+
+        </div>
+
+        <button class="layer-btn" onclick="addLayerCakeToCart()">
+            ♡ Add to Cart
+        </button>
+
+        <p id="layerMessage"></p>
+
+    </div>
+
+</div>
+
+
+
+<!-- CRUNCHY CAKE POPUP -->
+
+<div class="layer-modal" id="crunchyModal">
+
+    <div class="layer-modal-content">
+
+        <button class="close-modal" onclick="closeCrunchyModal()">
+            &times;
+        </button>
+
+        <p class="small-title">MADE WITH LOVE ♡</p>
+
+        <h2>Our Crunchy Cake</h2>
+
+        <p class="layer-description">
+            Delicious crunchy cake with your favorite flavor!
+        </p>
+
+        <!-- TWO PHOTOS -->
+
+        <div class="layer-photos crunchy-photos">
+
+            <img src="images/crunchy1.jpg" alt="Crunchy Cake">
+
+            <img src="images/crunchy2.jpg" alt="Crunchy Cake">
+
+        </div>
+
+        <!-- PRICE LIST -->
+
+        <h3 class="popup-heading">Our Price List</h3>
+
+        <div class="price-tables">
+
+            <div class="price-box">
+
+                <h4>Large Cake</h4>
+
+                <table>
+
+                    <tr>
+                        <th>Flavor</th>
+                        <th>Price</th>
+                    </tr>
+
+                    <tr>
+                        <td>Chocolate</td>
+                        <td>600 DA</td>
+                    </tr>
+
+                    <tr>
+                        <td>Morgan</td>
+                        <td>700 DA</td>
+                    </tr>
+
+                    <tr>
+                        <td>Pistachio</td>
+                        <td>800 DA</td>
+                    </tr>
+
+                    <tr>
+                        <td>Mix (3 Flavors)</td>
+                        <td>850 DA</td>
+                    </tr>
+
+                </table>
+
+            </div>
+
+            <div class="price-box">
+
+                <h4> Small Cakes</h4>
+
+                <table>
+
+                    <tr>
+                        <th>Flavor</th>
+                        <th>Price</th>
+                    </tr>
+
+                    <tr>
+                        <td>All Flavors</td>
+                        <td>400 DA</td>
+                    </tr>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <!-- CUSTOMER CHOICE -->
+
+        <h3 class="popup-heading">Choose Your Crunchy Cake ♡</h3>
+
+        <div class="layer-options">
+
+            <label for="crunchySize">Choose Size:</label>
+
+            <select id="crunchySize">
+
+                <option value="large">Large</option>
+
+                <option value="small"> Small Cakes</option>
+
+            </select>
+
+
+            <label for="crunchyFlavor">Choose Flavor:</label>
+
+            <select id="crunchyFlavor">
+
+                <option value="Chocolate">Chocolate</option>
+
+                <option value="Morgan">Morgan</option>
+
+                <option value="Pistachio">Pistachio</option>
+
+                <option value="Mix (3 Flavors)">Mix (3 Flavors)</option>
+
+            </select>
+
+        </div>
+
+        <!-- PRICE -->
+
+        <div class="layer-total">
+
+            Estimated Price:
+
+            <span id="crunchyPrice">600 DA</span>
+
+        </div>
+
+        <button class="layer-btn" onclick="addCrunchyToCart()">
+
+            ♡ Add to Cart
+
+        </button>
+
+        <p id="crunchyMessage"></p>
+
+    </div>
+
+</div>
+
+</section>
+
+<!-- CUSTOM CAKE -->
+
+<!-- CUSTOM CAKE -->
+<section id="custom" class="section">
+    <p class="small-title">YOUR CAKE, YOUR WAY ♡</p>
+    <h2>Create Your Custom Cake</h2>
+    <p class="intro">Tell us how you imagine your dream cake!</p>
+
+    <form id="custom-form" class="custom-form">
+
+        <label>Your Name *</label>
+        <input type="text" name="name" required
+               placeholder="Enter your name">
+
+        <label>Choose Cake Size *</label>
+        <select name="size" required>
+            <option value="">Select size</option>
+            <option>12 cm - Mini</option>
+            <option>16 cm</option>
+            <option>18 cm</option>
+            <option>20 cm</option>
+            <option>Custom Size</option>
+        </select>
+
+        <label>Choose Flavor *</label>
+        <select name="flavor" required>
+            <option value="">Select flavor</option>
+            <option>Chocolate</option>
+            <option>Vanilla</option>
+            <option>Red Velvet</option>
+            <option>Other</option>
+        </select>
+
+        <label>Choose Your Filling</label>
+        <p class="custom-hint">You can choose more than one ♡</p>
+
+        <div class="choices">
+            <label><input type="checkbox" name="filling" value="Pistachio"> Pistachio</label>
+            <label><input type="checkbox" name="filling" value="Bniwen"> Bniwen</label>
+            <label><input type="checkbox" name="filling" value="Crunchy"> Crunchy</label>
+            <label><input type="checkbox" name="filling" value="Walnuts"> Walnuts</label>
+            <label><input type="checkbox" name="filling" value="Banana"> Banana</label>
+            <label><input type="checkbox" name="filling" value="Chocolate"> Chocolate</label>
+            <label><input type="checkbox" name="filling" value="Toffee"> Toffee</label>
+            <label><input type="checkbox" name="filling" value="Mordjane"> Mordjane</label>
+            <label><input type="checkbox" name="filling" value="Vanilla"> Vanilla</label>
+            <label><input type="checkbox" name="filling" value="Other"> Other</label>
+        </div>
+
+        <label>Other Filling (optional)</label>
+        <input type="text" name="otherFilling"
+               placeholder="Write your preferred filling...">
+
+        <label>Decoration Color</label>
+        <input type="text" name="color"
+               placeholder="Example: Pink, White, Brown...">
+
+        <label>Describe Your Design</label>
+        <textarea name="decoration"
+                  placeholder="Describe your dream cake design..."></textarea>
+
+        <label>Writing on the Cake</label>
+        <input type="text" name="writing"
+               placeholder="Example: Happy Birthday...">
+
+        <label>Occasion</label>
+        <select name="occasion">
+            <option value="">Choose occasion</option>
+            <option>Birthday</option>
+            <option>Wedding</option>
+            <option>Graduation</option>
+            <option>Baby Shower</option>
+            <option>Engagement</option>
+            <option>Other</option>
+        </select>
+
+        <label>Pickup Date *</label>
+        <input type="date" name="date" id="custom-date" required>
+
+        <label>Upload Inspiration Photo (optional)</label>
+        <input type="file" name="photo" id="custom-photo"
+               accept="image/*">
+
+        <p class="custom-hint">
+            ♡ You can attach your inspiration photo directly in Instagram.
+        </p>
+
+        <button type="submit" class="btn">
+            SEND MY REQUEST ON INSTAGRAM ♡
+        </button>
+
+        <p id="custom-message" class="custom-message"></p>
+
+    </form>
+</section>
+
+
+<!-- GLUTEN FREE -->
+<section id="gluten" class="section gluten-section">
+    <p class="small-title">A SPECIAL TOUCH</p>
+    <h2>Sweetness for Everyone!</h2>
+
+    <div class="gluten-content">
+        <img src="images/gluten-free.jpg" alt="Gluten Free Cake">
+
+        <div>
+            <p>
+                At Chai's Cake, we believe that everyone deserves
+                to enjoy the sweetness of life.
+            </p>
+            <p>
+                Our gluten-free cake idea was inspired by a personal
+                family experience. A family member living with celiac
+                disease struggled to find suitable cakes.
+            </p>
+            <p>
+                This inspired us to offer gluten-free options,
+                so everyone can enjoy special occasions and sweet
+                moments without feeling left out.
+            </p>
+            <h3>Because everyone deserves a slice of happiness!</h3>
+            <a href="#contact" class="btn">ORDER GLUTEN-FREE CAKE</a>
+        </div>
+    </div>
+</section>
+
+<!-- CART -->
+<section id="cart" class="section">
+    <p class="small-title">YOUR FAVORITES</p>
+    <h2>Shopping Cart 🛒</h2>
+
+    <div id="cart-items">
+        <p>Your cart is empty.</p>
+    </div>
+
+    <h3>Total: <span id="total">0</span> DA</h3>
+
+    <form id="checkout-form" class="custom-form">
+        <label>Your Name</label>
+        <input type="text" id="customer-name" required>
+
+        <label>Phone Number</label>
+        <input type="tel" id="customer-phone" required>
+
+        <label>Delivery Address</label>
+        <input type="text" id="customer-address" required>
+
+        <button type="submit" class="btn">CONFIRM ORDER</button>
+    </form>
+    <p id="order-message"></p>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section contact-section">
+    <p class="small-title">WE ARE HERE FOR YOU</p>
+    <h2>Contact Us</h2>
+    <p>Have a question or a special request? Get in touch with us!</p>
+
+    <div class="contact-links">
+        <a href="https://www.instagram.com/chais_cake/" target="_blank">Instagram</a>
+        <a href="https://facebook.com/profile.php?id=61597214362651" target="_blank">Facebook</a>
+        <a href="0559834216">Call Us</a>
+    </div>
+
+    <div class="delivery">
+        🚚 FREE DELIVERY WITHIN SETIF!
+    </div>
+</section>
+
+<footer>
+    <h3>Chai's Cake</h3>
+    <p>Made with love, for your sweetest moments.</p>
+    <p>© 2026 Chai's Cake. All Rights Reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
